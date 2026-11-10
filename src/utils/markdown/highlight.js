@@ -126,6 +126,9 @@ export async function highlightAll(rootEl) {
     if (block.dataset.highlighted === 'true') return
 
     const rawLang = (block.dataset.lang || 'text').toLowerCase()
+    // mermaid 由 @/utils/markdown/mermaid 单独渲染，这里不套深色外壳和复制条
+    if (rawLang === 'mermaid') return
+
     const lang = LANG_ALIAS[rawLang] || rawLang
     const codeEl = block.querySelector('code')
     const code = codeEl ? codeEl.textContent : ''

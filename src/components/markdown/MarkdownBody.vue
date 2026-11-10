@@ -4,7 +4,7 @@ import { renderMarkdown } from '@/utils/markdown/renderer'
 
 /**
  * Markdown 正文渲染
- * - 同步产出 HTML（v-html），代码块高亮异步补挂
+ * - 同步产出 HTML（v-html），代码高亮与 mermaid 图表异步补挂
  * - 与后台预览、详情页、列表展开共用同一套渲染，所见即所得
  */
 const props = defineProps({
@@ -39,6 +39,10 @@ async function enhance() {
     const { highlightAll } = await import('@/utils/markdown/highlight')
     await highlightAll(el)
   }
+
+  // mermaid 图表同样是异步增强：解析失败时保留源码，不影响其余正文
+  const { renderMermaidAll } = await import('@/utils/markdown/mermaid')
+  await renderMermaidAll(el)
 
   emit('rendered', { toc: collectToc(el) })
 }

@@ -208,6 +208,121 @@
   white-space: pre;
 }
 
+/* ---------- mermaid 图表 ---------- */
+/* 渲染前该块还是 .md-code 深色代码壳，这里直接浅色化，避免「先黑后白」闪一下 */
+.md-body .md-code[data-lang="mermaid"] {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--md-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  line-height: normal;
+  text-align: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.md-body .md-code[data-lang="mermaid"]:hover {
+  border-color: #d6d3d1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* 占位期：把原始源码压成安静的浅灰提示，等 SVG 接上 */
+.md-body .md-code[data-lang="mermaid"] > pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: transparent;
+  text-align: left;
+}
+.md-body .md-code[data-lang="mermaid"] > pre code {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #a8a29e;
+  font-size: 11.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* 工具条：与代码块 .md-code__bar 交互一致，但走浅色系 */
+.md-body .md-mermaid__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 12px;
+  background: #fafaf9;
+  border-bottom: 1px solid var(--md-border);
+}
+.md-body .md-mermaid__label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a8a29e;
+}
+.md-body .md-mermaid__copy {
+  font-family: inherit;
+  font-size: 11px;
+  color: #a8a29e;
+  background: transparent;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+.md-body .md-code--mermaid:hover .md-mermaid__copy,
+.md-body .md-mermaid__copy:focus-visible,
+.md-body .md-mermaid__copy.is-done {
+  opacity: 1;
+}
+.md-body .md-mermaid__copy:hover {
+  color: #57534e;
+  background: rgba(0, 0, 0, 0.04);
+}
+.md-body .md-mermaid__copy.is-done {
+  color: #059669;
+}
+
+/* 画布：宽图横向滚动，工具条不跟着滚走 */
+.md-body .md-mermaid__canvas {
+  padding: 18px 16px;
+  overflow-x: auto;
+}
+.md-body .md-mermaid__canvas::-webkit-scrollbar {
+  height: 4px;
+}
+.md-body .md-mermaid__canvas::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 2px;
+}
+.md-body .md-mermaid__canvas > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-in;
+}
+
+/* 语法错误：卡片边框转红，保留源码与提示 */
+.md-body .md-code--mermaid-error,
+.md-body .md-code--mermaid-error:hover {
+  border-color: #fecaca;
+}
+.md-mermaid__error {
+  margin: 0.4em 0 1.1em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
 /* 触屏设备没有 hover，复制按钮常驻 */
 @media (hover: none) {
   .md-body .md-code__copy {
