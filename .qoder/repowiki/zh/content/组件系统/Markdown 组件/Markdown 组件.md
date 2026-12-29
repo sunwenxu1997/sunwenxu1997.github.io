@@ -12,11 +12,9 @@
 
 ## 更新摘要
 **变更内容**   
-- 新增 mermaid 图表渲染功能，与代码高亮并列的异步增强管道
-- 更新架构总览图以反映双通道异步增强流程
-- 新增 mermaid 渲染器详细分析章节
-- 更新配置与扩展指南以包含 mermaid 相关配置
-- 完善常见问题排查部分
+- 更新行内代码样式：从黑色背景(#000)配白色文字(#fff)改为浅灰色背景(#f1f1f1)配深色文字(#303133)
+- 调整行内代码边框圆角从3px到4px，提升视觉一致性和可读性
+- 更新样式相关章节以反映最新的视觉设计
 
 ## 目录
 1. [简介](#简介)
@@ -307,7 +305,7 @@ Next --> Done["完成"]
 ### 样式 markdown.css
 覆盖范围：
 - 基础排版：段落、标题、引用、列表、表格、图片等
-- 行内代码：黑底白字风格
+- **更新** 行内代码：浅灰底(#f1f1f1) + 深色字(#303133)风格，圆角4px
 - 代码块外壳：.md-code 容器、工具条 .md-code__bar、语言标签、复制按钮
 - shiki 输出适配：.md-code pre.shiki 背景与字体
 - mermaid 图表样式：浅色卡片、工具条、画布、错误状态
@@ -426,6 +424,7 @@ MB --> C["markdown.css"]
 
 ### 样式定制
 - 调整 .md-body 下的排版变量与颜色
+- **更新** 行内代码样式：背景色 #f1f1f1，文字色 #303133，圆角 4px
 - 调整 .md-code 与 .md-code__bar 的工具条样式
 - 调整 .md-mermaid-* 相关的图表样式
 - 适配移动端：hover:none 媒体查询下复制按钮常驻
@@ -440,7 +439,7 @@ MB --> C["markdown.css"]
 - [highlight.js:47-71](file://src/utils/markdown/highlight.js#L47-L71)
 - [mermaid.js:10-186](file://src/utils/markdown/mermaid.js#L10-L186)
 - [mermaid.js:230-258](file://src/utils/markdown/mermaid.js#L230-L258)
-- [markdown.css:7-117](file://src/assets/markdown.css#L7-L117)
+- [markdown.css:118-132](file://src/assets/markdown.css#L118-L132)
 - [markdown.css:134-216](file://src/assets/markdown.css#L134-L216)
 - [markdown.css:211-324](file://src/assets/markdown.css#L211-L324)
 
@@ -477,3 +476,5 @@ MB --> C["markdown.css"]
 
 ## 结论
 MarkdownBody 组件通过"同步渲染 + 异步增强"的组合策略，在保证列表页性能的同时，为详情页提供了完整的代码高亮、mermaid 图表渲染、外链安全、目录导航与样式定制能力。新增的 mermaid 图表功能与代码高亮并列，采用相同的异步增强管道，实现了统一的渲染体验。开发者可通过扩展 renderer.js 的规则、highlight.js 的语言/主题配置以及 mermaid.js 的主题配置，灵活定制渲染效果，满足多样化的业务需求。
+
+**更新** 行内代码样式已优化为浅灰色背景搭配深色文字，提供更好的可读性和视觉一致性，同时边框圆角调整为4px以提升整体视觉协调性。
