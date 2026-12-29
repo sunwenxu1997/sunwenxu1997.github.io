@@ -115,17 +115,17 @@
   font-weight: 700;
 }
 
-/* ---------- 行内代码：承接原站的“黑底白字” ---------- */
+/* ---------- 行内代码：浅灰底 + 深色字 ---------- */
 .md-body :where(code)::before,
 .md-body :where(code)::after {
   content: none;
 }
 .md-body :where(code) {
-  background: #000;
-  color: #fff;
+  background: #f1f1f1;
+  color: #303133;
   padding: 1px 5px;
   margin: 0 2px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 0.85em;
   font-weight: 400;
   white-space: break-spaces;
