@@ -363,7 +363,7 @@ const res = await fetch(`${BASE}/storage/v1/object/works-covers/${OBJ}`, {
 |---|---|---|---|
 | JPG | `image/jpeg` | jpg / jpeg | 2MB |
 | PNG | `image/png` | png | 2MB |
-| WebP | `image/webp` | webp | 2MB |
+| WebP | `image/webp` | webp | 10MB |
 | GIF | `image/gif` | gif | 10MB |
 
 - `Content-Type` 必须与文件真实格式一致，服务端会校验，不一致返回 `415`。

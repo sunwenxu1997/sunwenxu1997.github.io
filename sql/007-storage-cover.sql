@@ -13,8 +13,8 @@
 --     （is_admin 来自 001-rbac-setup.sql）
 --
 -- 限制：
---   file_size_limit = 10MB（迁就 GIF 动图；bucket 只能设一个统一上限，
---     所以 JPG/PNG/WebP 的 2MB 限制只在前端 src/api/storage.js 做）
+--   file_size_limit = 10MB（迁就 WebP/GIF；bucket 只能设一个统一上限，
+--     所以 JPG/PNG 的 2MB 限制只在前端 src/api/storage.js 做分档校验）
 --   仅允许 jpg/png/webp/gif（bucket 的 allowed_mime_types 是最终防线）
 --
 -- 在哪执行：

@@ -5,26 +5,26 @@ import { supabase } from '@/lib/supabase'
  * bucket：works-covers
  *   - public 读（前台 <img> 免签名）
  *   - 仅 admin 可写（策略见 sql/007-storage-cover.sql）
- *   - bucket 统一上限 10MB（迁就 GIF），静态图的 2MB 限制靠下面 maxSizeOf
+ *   - bucket 统一上限 10MB（迁就 WebP/GIF），JPG/PNG 的 2MB 限制靠下面 maxSizeOf
  * 前端只有 anon/publishable key，所以真正的权限边界在 Storage RLS，
  * 这里的类型/体积校验只是提前拦截、给用户更快的提示。
  */
 
 export const COVER_BUCKET = 'works-covers'
-/** 静态图（JPG/PNG/WebP）单张上限：2MB */
+/** JPG/PNG 单张上限：2MB */
 export const COVER_MAX_SIZE = 2 * 1024 * 1024
-/** GIF 动图单张上限：10MB（动图体积天然偏大） */
-export const COVER_GIF_MAX_SIZE = 10 * 1024 * 1024
+/** WebP/GIF 单张上限：10MB（压缩图与动图体积天然偏大） */
+export const COVER_LARGE_MAX_SIZE = 10 * 1024 * 1024
 /** 允许的图片 MIME（与 bucket 的 allowed_mime_types 保持一致） */
 export const COVER_ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 /** <input type="file"> 的 accept 值 */
 export const COVER_ACCEPT = COVER_ALLOWED_TYPES.join(',')
 /** 界面展示的体积限制文案，与校验共用一份口径 */
-export const COVER_SIZE_HINT = 'JPG/PNG/WebP ≤ 2MB，GIF ≤ 10MB'
+export const COVER_SIZE_HINT = 'JPG/PNG ≤ 2MB，WebP/GIF ≤ 10MB'
 
 /** 按 MIME 取体积上限：bucket 只能设统一上限，所以分档校验放在前端 */
 function maxSizeOf(type) {
-  return type === 'image/gif' ? COVER_GIF_MAX_SIZE : COVER_MAX_SIZE
+  return type === 'image/webp' || type === 'image/gif' ? COVER_LARGE_MAX_SIZE : COVER_MAX_SIZE
 }
 
 function formatSize(bytes) {
@@ -66,7 +66,8 @@ export async function uploadCover(file) {
   }
   const maxSize = maxSizeOf(file.type)
   if (file.size > maxSize) {
-    throw new Error(`${file.type === 'image/gif' ? 'GIF' : '图片'}不能超过 ${formatSize(maxSize)}`)
+    const label = { 'image/webp': 'WebP', 'image/gif': 'GIF' }[file.type] || '图片'
+    throw new Error(`${label}不能超过 ${formatSize(maxSize)}`)
   }
 
   const path = buildPath(file)
