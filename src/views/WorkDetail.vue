@@ -287,7 +287,7 @@ watch(workKey, load)
             <span
               v-for="tag in work.tags || []"
               :key="tag"
-              class="rounded bg-stone-100 px-2 py-px text-[11px] text-stone-700"
+              class="rounded bg-stone-800 px-2 py-px text-[11px] text-white"
             >{{ tag }}</span>
           </div>
         </header>
